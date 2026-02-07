@@ -1,0 +1,128 @@
+function setup() {
+    createCanvas(750, 750);
+    frameRate(20);
+    noFill();
+}
+
+function draw() {
+    background(171, 227, 225);
+
+     //background
+    stroke(0);
+    var standardDeviation = 400;
+    for (var i = 0; i < 5000; i++) {
+        var backDist = randomGaussian(0, standardDeviation);
+        var b = createVector(backDist, random(-height, height));
+        point(b.x + width / 2, b.y+ height / 2);
+    }
+    translate (width/2, height/2)
+
+    //face
+     circle
+    stroke(246,157, 199);
+    for (var i = 0; i < 5000; i++) {
+        var cirDist = (max(random(0, 0.5), random(0, 0.5)) * width) / 4;
+        var angle = random(0, PI * 2);
+        var c = createVector(cos(angle), sin(angle));
+        c.mult(cirDist);
+        point(c.x * 0.6, c.y * 0.6);
+    }
+
+    // left ear
+    stroke(246,157, 199);
+    for (var i = 0; i < 1500; i++) {
+        var lineX = random(-65 -10, -65 +10);
+        var lineY = max(random(-80,40), random (-80,40));
+        point(lineX, lineY);
+    }
+
+    // right ear
+    for (var i = 0; i < 1500; i++) {
+        var lineX = random(65 -10, 65 +10);
+        var lineY = max(random(-80,40),random(-80, 40));
+        point(lineX, lineY);
+    }
+    
+    //definition for ear
+     stroke(0, 157, 0);
+  for (var i = 0; i < 500; i++) {
+    point(random(-85, -75), random(-10, 20));
+    point(random(75, 85), random(-10, 20));
+  }
+
+    //mouth
+    stroke(233, 73, 73);
+  for (var i = 0; i < 2000; i++) {
+    var sqX = random(-20, 20);
+    var sqY = random(10, 40);
+    push();
+    rotate(-PI / 100);
+    point(sqX, sqY);
+    pop();
+  }
+    
+    //eyes
+    stroke(0, 0, 0);
+for (var i = 0; i < 500; i++) {
+  var r = random(0, 12);
+  var angle = random(0, PI * 2);
+
+  point(
+    -30 + cos(angle) * r,
+    5 + sin(angle) * r
+  );
+
+  point(
+    30 + cos(angle) * r,
+    5 + sin(angle) * r
+  );
+}
+    
+    //body
+    stroke(246, 157, 199);
+for (var i = 0; i < 10000; i++) {
+  var rectX = random(-40, 40);  // width of rectangle
+  var rectY = random(-70, 70) +125;    // height of rectangle
+  point(rectX, rectY);
+}
+    //arms
+    stroke(246, 157, 199); 
+for (var i = 0; i < 2000; i++) {
+  var rectWidth = random(60, 35);  
+  var rectHeight = random(-12, 60); 
+
+     var leftX = -30 - rectWidth + rectHeight * 0.5;
+  var leftY = 40 + rectHeight;
+  point(leftX, leftY);
+    
+     var rightX = 30 + rectWidth - rectHeight * 0.5;
+  var rightY = 40 + rectHeight;
+  point(rightX, rightY);
+}
+    //legs
+   stroke(246,157, 199);
+    for (var i = 0; i < 1500; i++) {
+        var lineX = random(-30 -10, -30 +10);
+        var lineY = max(random(-80,40), random (-80,40)) +240;
+        point(lineX, lineY);
+    }
+
+    for (var i = 0; i < 1500; i++) {
+        var lineX = random(30 -10, 30 +10);
+        var lineY = max(random(-80,40),random(-80, 40)) +240;
+        point(lineX, lineY);
+    }
+    
+    //land
+     push();
+  stroke(255, 213, 0);
+  translate(0, 375);
+  var amp = 15;
+  for (var i = 0; i < 80000; i++) {
+    var waveX = random(-500, 500);
+    var waveY = cos((waveX / width) * PI * 6) * amp;
+    waveY += random(-100, 100);
+    point(waveX, waveY);
+  }
+ 
+    
